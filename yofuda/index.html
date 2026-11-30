@@ -328,6 +328,16 @@ const CARDS=[
  {n:"小林董子",g:"董",t:"m",a:"wind",atk:3700,star:1,niko:"F",slayNiko:"M",on:"nikobreak",od:"相手の場の、にこにこした男の札をすべて倒す（いなければ、相手の作品すべての攻撃力を -300）",blast:800,rare:"UR",kyoku:1,f:"短歌をよみ、ウェブをデザインする人。三十一文字のまなざしに見つめられると、にこにこした男たちは場にいられない。"},
  {n:"すみれっち",g:"菫",t:"m",a:"fire",atk:2600,niko:"F",slayNiko:"M",double:1,on:"nikobreak",od:"相手の場の、にこにこした男の札をすべて倒す（いなければ、相手の作品すべての攻撃力を -300）",rare:"SR",f:"にこにこしながら、すばやく二度とびかかる。呼ばれ方がかわいくなるほど、強くなる。"},
  {n:"れっちれち",g:"菫",t:"m",a:"water",atk:2400,niko:"F",slayNiko:"M",pierce:1,blast:600,on:"nikobreak",od:"相手の場の、にこにこした男の札をすべて倒す（いなければ、相手の作品すべての攻撃力を -300）",rare:"SR",f:"「れっちれち」と呼ばれると、にこにこが止まらない。その笑顔は、どんな罠もすりぬける。"},
+ // ---- にこにこした女の札（つづき）。どれもにこにこした男の札には必ず勝ち、クルカジには必ず負ける ----
+ {n:"満開のすみれこ",g:"菫",t:"m",a:"wind",atk:4200,star:1,niko:"F",slayNiko:"M",on:"charm",od:"相手の場でいちばん強い作品を、にこにこで自分の場に連れてくる（クルカジはついてこない）",rare:"UR",f:"すみれが満開になると、だれもがその笑顔についていきたくなる。"},
+ {n:"笑い上戸のすみれっち",g:"笑",t:"m",a:"fire",atk:2400,joke:1,niko:"F",slayNiko:"M",on:"nikobreak",od:"相手の場の、にこにこした男の札をすべて倒す（いなければ、相手の作品すべての攻撃力を -300）",rare:"SR",f:"何を言っても笑ってくれる。負けても、笑って命がふえる。"},
+ {n:"にこにこれちれち",st:1,g:"菫",t:"m",a:"water",atk:1900,niko:"F",slayNiko:"M",on:"hanazono",od:"自分の場の、にこにこした女の札 1 枚につき、自分の命を 800 ふやす",rare:"R",f:"れちれちがにこにこすると、まわりのみんなも元気になる。盾からも笑顔で出てくる。"},
+ {n:"菫の花畑",g:"畑",t:"m",a:"wind",atk:2000,niko:"F",slayNiko:"M",on:"fbuff",ov:700,od:"自分の場の、にこにこした女の札すべての攻撃力を +700",rare:"SR",f:"すみれがいっせいに咲く花畑。仲間がそろうほど、みんな強くなる。"},
+ {n:"すみれ色の夜",g:"夜",t:"m",a:"fire",atk:4600,star:1,double:1,blast:1000,niko:"F",slayNiko:"M",on:"charm",od:"相手の場でいちばん強い作品を、にこにこで自分の場に連れてくる（クルカジはついてこない）",rare:"UR",kyoku:1,f:"夜札の夜が、すみれ色にそまる。この夜には、にこにこした男はだれも勝てない。"},
+ {n:"董子の短歌",smile:1,g:"歌",t:"s",e:"nikoall",d:"相手の場の、にこにこした男の札をすべて倒し、倒した 1 枚につき相手の命を 1000 減らす（いなければ、相手の命を 310 減らす）。",rare:"UR",f:"三十一文字のまなざし。にこにこした男たちは、一首で場から消える。"},
+ {n:"すみれ色のウェブ",smile:1,st:1,g:"網",t:"s",e:"fbuff",v:700,d:"自分の場の、にこにこした女の札すべての攻撃力を +700（ずっと）。いなければ、山札から 1 枚引く。",rare:"SR",f:"ウェブをデザインする人の手で、仲間がひとつの画面にきれいにならぶ。"},
+ {n:"笑顔の大掃除",smile:1,g:"掃",t:"s",e:"nukeheal",v:2000,d:"自分と相手の場の札（作品も伏せた罠も）をすべて壊し、自分の命を 2000 ふやす。クルカジだけは笑って残る。",rare:"UR",f:"すみれこが、にこにこしながら場を片づける。すっきりすると、元気が出る。"},
+ {n:"菫の花がさ",smile:1,g:"傘",t:"t",e:"charm",d:"相手の作品が攻撃してきたら、その作品をにこにこで自分の場に連れてくる（場がいっぱいなら倒す）。クルカジには効かない。",rare:"SR",f:"すみれの花の傘にさそわれて、攻めてきたはずが、気づけばこちらの仲間になっている。"},
  // ---- 猫の札。三毛猫のこあちゃん（賢い・ずる賢い・聡い）と、ハチワレのぴーちゃん（どじっこ・威張りん坊・俺様・こあちゃんの後をついていく） ----
  {n:"こあちゃん",g:"三",t:"m",a:"fire",atk:2300,koa:1,on:"steal",od:"相手の手札から 1 枚、こっそり自分の手札にもらう",rare:"SR",f:"三毛猫のこあちゃん。ずる賢いので、相手が持っているものを、気づかれないうちにもらっていく。"},
  {n:"三毛のこあちゃん",g:"三",t:"m",a:"fire",atk:3300,star:1,koa:1,pierce:1,on:"expose",od:"相手が伏せている罠をすべて壊す",rare:"UR",f:"聡いこあちゃんは、伏せられた罠をぜんぶ見抜く。見抜かれた罠は、もう効かない。"},
@@ -366,7 +376,7 @@ function cpuDeck(lv){
   const stars=mons.filter(i=>CARDS[i].star).slice(0,lv===2?3:lv===3?5:7),plain=mons.filter(i=>!CARDS[i].star).slice(0,lv===2?13:lv===3?8:9);
   const d=[...stars,...plain,...oth.slice(0,30-stars.length-plain.length)];
   if(lv>=3){const top=mons.filter(i=>!CARDS[i].star).slice(0,4);top.forEach((x,k)=>d[d.length-1-k]=x)} // 最強・最凶：強い作品を 2 枚ずつ
-  if(lv>=5){const want=["すみれこ","小林董子","任侠"].map(n=>CARDS.findIndex(c=>c.n===n)).filter(i=>i>=0&&!d.includes(i));let p=d.length-1;for(const w of want){while(p>=0&&(CARDS[d[p]].t==="m"||CARDS[d[p]].st))p--;if(p<0)break;d[p--]=w}} // 極強：すみれこ・小林董子・任侠も入れる
+  if(lv>=5){const want=["すみれこ","小林董子","任侠","すみれ色の夜","董子の短歌"].map(n=>CARDS.findIndex(c=>c.n===n)).filter(i=>i>=0&&!d.includes(i));let p=d.length-1;for(const w of want){while(p>=0&&(CARDS[d[p]].t==="m"||CARDS[d[p]].st))p--;if(p<0)break;d[p--]=w}} // 極強：すみれこ・小林董子・任侠も入れる
   // S・トリガーの札を 4 枚は入れる（盾から出るように）
   const sts=pool.filter(i=>CARDS[i].st&&!d.includes(i)).sort((a,b)=>pw(b)-pw(a));let k=d.filter(i=>CARDS[i].st).length,pos=d.length-1-(lv>=3?4:0);
   while(k<4&&sts.length&&pos>=0){if(CARDS[d[pos]].t!=="m"&&!CARDS[d[pos]].st){d[pos]=sts.shift();k++}pos--}
@@ -884,8 +894,22 @@ const QUIZ=[ // [question, correct, wrong, wrong, wrong]
 ["ぴーちゃんは威張っているけれど、ときどき何をしてしまう？", "どじをして転ぶ", "こあちゃんを追い越す", "空を飛ぶ", "泳ぐ"],
 ["夜札で、こあちゃんの札の属性は？", "炎", "水", "草", "なし"],
 ["夜札で、ぴーちゃんの札の属性は？", "水", "炎", "草", "なし"],
+["「満開のすみれこ」が場に出ると？", "相手の場でいちばん強い作品を、自分の場に連れてくる", "自分の場がすべて壊れる", "相手の命がふえる", "何も起きない"],
+["にこにこで相手の作品を連れてくる力が、効かない相手は？", "クルカジ", "島津耕造", "二条城 本丸", "㍕（しまづ）"],
+["「笑い上戸のすみれっち」が、戦いで負けたときは？", "笑って、命がふえる", "盾が 2 枚割れる", "手札をすべて捨てる", "相手の命がふえる"],
+["「にこにこれちれち」が場に出ると？", "自分の場のにこにこした女の札 1 枚につき、命が 800 ふえる", "相手の命が 800 ふえる", "山札が 8 枚減る", "自分の作品が倒れる"],
+["「菫の花畑」が場に出ると？", "自分の場のにこにこした女の札すべての攻撃力が 700 上がる", "相手の作品すべての攻撃力が 700 上がる", "自分の命が 700 減る", "何も起きない"],
+["「すみれ色の夜」が手に入るのは？", "「極強」に勝ったとき", "はじめから持っている", "クイズの 1 問目", "盾から出たとき"],
+["言葉の札「董子の短歌」が、にこにこした男を倒したあとにすることは？", "倒した 1 枚につき、相手の命を 1000 減らす", "自分の命を 1000 減らす", "山札を 1000 枚ふやす", "相手の作品を回復する"],
+["「董子の短歌」で、相手の場ににこにこした男がいないときに減らす命は？", "310（三十一文字にちなむ）", "5000", "0", "100"],
+["言葉の札「すみれ色のウェブ」の効果は？", "自分の場のにこにこした女の札すべての攻撃力を +700", "相手の盾を 2 枚割る", "自分の手札を捨てる", "相手の命を 700 ふやす"],
+["「すみれ色のウェブ」で、場ににこにこした女の札がいないときは？", "山札から 1 枚引く", "自分の命が減る", "相手が 1 枚引く", "何も起きない"],
+["言葉の札「笑顔の大掃除」の効果は？", "場の札をすべて壊し、自分の命を 2000 ふやす", "相手の命を 2000 ふやす", "自分の盾をすべて割る", "山札を全部引く"],
+["罠「菫の花がさ」が発動すると？", "攻撃してきた相手の作品が、自分の場の仲間になる", "自分の作品が倒れる", "相手の命がふえる", "山札が消える"],
+["「菫の花がさ」が効かない相手は？", "クルカジ", "島津耕造", "コロッセオの塔", "レム"],
+["「すみれ色の夜」が持っている力は？", "1 ターンに 2 回攻撃・出たとき命を 1000 減らす・相手の作品を連れてくる", "転んで空振りする", "負けても命がふえる", "盾から出る"],
 ];
-const TRIG={pit:"強い作品が出たら",mirror:"攻撃されたら",guard:"攻撃されたら",guarddraw:"攻撃されたら",guardheal:"攻撃されたら",revenge:"倒されたら",record:"倒されたら",counter:"言葉を使われたら"};
+const TRIG={charm:"攻撃されたら",pit:"強い作品が出たら",mirror:"攻撃されたら",guard:"攻撃されたら",guarddraw:"攻撃されたら",guardheal:"攻撃されたら",revenge:"倒されたら",record:"倒されたら",counter:"言葉を使われたら"};
 const LP0=8000, HAND0=5, TYPE={m:"作品",s:"言葉",t:"罠"};
 
 /* ================= engine (pure: seed + action list) ================= */
@@ -981,6 +1005,14 @@ function apply(s,a){
       if(!k)E("fizzle");return false}
     if(e==="nikobreak"){const hit=s.mon[op].map((m,i)=>m&&card(s,m.id).niko==="M"?i:-1).filter(i=>i>=0);E("nikobreak",{side:sd,n:hit.length});
       if(hit.length){hit.forEach(i=>kill(op,i));return false}return doEff(sd,"weaken",300,c)}
+    if(e==="charm"){let b=-1;s.mon[op].forEach((m,i)=>{if(m&&card(s,m.id).n!=="クルカジ（みかん）"&&(b<0||m.atk>s.mon[op][b].atk))b=i});
+      if(b<0){E("fizzle");return false}const m=s.mon[op][b],slot=s.mon[sd].indexOf(null);
+      if(slot<0){kill(op,b);return false}s.mon[op][b]=null;m.done=true;s.mon[sd][slot]=m;E("charm",{side:sd,id:m.id,from:b,slot});return false}
+    if(e==="hanazono"){const n=s.mon[sd].filter(m=>m&&card(s,m.id).niko==="F").length;if(!n){E("fizzle");return false}s.lp[sd]+=n*(v||800);E("heal",{side:sd,amt:n*(v||800)});return false}
+    if(e==="fbuff"){const ms=s.mon[sd].filter(m=>m&&card(s,m.id).niko==="F");if(!ms.length){if(c&&c.t==="s"){if(!draw(sd,1))E("fizzle")}else E("fizzle");return false}v=v||700;ms.forEach(m=>m.atk+=v);E("fbuff",{side:sd,amt:v,n:ms.length});return false}
+    if(e==="nikoall"){const hit=s.mon[op].map((m,i)=>m&&card(s,m.id).niko==="M"?i:-1).filter(i=>i>=0);E("nikobreak",{side:sd,n:hit.length});
+      if(!hit.length)return dmg(op,310);hit.forEach(i=>kill(op,i));return dmg(op,hit.length*1000)}
+    if(e==="nukeheal"){doEff(sd,"nuke",0,c);s.lp[sd]+=v||2000;E("heal",{side:sd,amt:v||2000});return false}
     if(e==="steal"){if(!s.hand[op].length){E("fizzle");return false}let k=0;
       for(let i=0;i<(v||1)&&s.hand[op].length;i++){const j=Math.floor(rng(hashStr((s.seed||0)+"|steal|"+s.turn+"|"+sd+"|"+i+"|"+s.hand[op].length+"|"+s.hand[sd].length))()*s.hand[op].length);s.hand[sd].push(s.hand[op].splice(j,1)[0]);k++}
       E("steal",{side:sd,n:k});return false}
@@ -1022,6 +1054,7 @@ function apply(s,a){
     const m=s.mon[me][x],mc=card(s,m.id);m.used=(m.used||0)+1;m.done=m.used>=(mc.double?2:1);E("attack",{from:x,to:y});
     if(mc.doji&&rng(hashStr((s.seed||0)+"|doji|"+s.turn+"|"+me+"|"+x+"|"+m.used+"|"+s.lp.A+"|"+s.lp.B))()<0.25){E("doji",{slot:x,id:m.id});return ev}
     if(!mc.pierce){
+      if(mc.n!=="クルカジ（みかん）"&&fire(o,"charm")){const slot=s.mon[o].indexOf(null);if(slot<0){kill(me,x);return ev}s.mon[me][x]=null;m.done=true;s.mon[o][slot]=m;E("charm",{side:o,id:m.id,from:x,slot});return ev}
       if(fire(o,"mirror")){kill(me,x);return ev}
       const gd=fireAny(o,["guard","guarddraw","guardheal"]);
       if(gd){E("negate");if(gd==="guarddraw")draw(o,1);if(gd==="guardheal"){s.lp[o]+=500;E("heal",{side:o,amt:500})}return ev}
@@ -1083,7 +1116,10 @@ function ai(s,me){
     if(e==="shoujin"&&H.length>=4)return ["P",h];
     if(e==="shieldadd"&&s.deck[me].length>4)return ["P",h];
     if(e==="shieldbreak"&&s.shield[o].length)return ["P",h];
-    if(e==="error")return ["P",h];}
+    if(e==="error")return ["P",h];
+    if(e==="nikoall"&&(s.mon[o].some(m=>m&&card(s,m.id).niko==="M")||s.lp[o]<=310))return ["P",h];
+    if(e==="fbuff"&&s.mon[me].some(m=>m&&card(s,m.id).niko==="F"))return ["P",h];
+    if(e==="nukeheal"&&(nukeGood(s,me)||s.lp[me]<2500&&s.mon[o].some(Boolean)))return ["P",h];}
   const tr=H.find(h=>card(s,h).t==="t");if(tr&&ok(["T",tr]))return ["T",tr];
   if(s.turn>1){
     const order=s.mon[me].map((m,i)=>m&&!m.done?i:-1).filter(i=>i>=0).sort((a,b)=>s.mon[me][b].atk-s.mon[me][a].atk);
@@ -1334,7 +1370,7 @@ function toLobby(){clearTimeout(cpuTimer);queue=[];pjStop();if(named){named.leav
 /* ================= render ================= */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* ================= chibi card art (inline SVG, no images) ================= */
-const PIC={"こあちゃん":"calico","三毛のこあちゃん":"calico","こあちゃんの知恵":"calico","こあちゃんのずる賢さ":"calico","聡いまなざし":"calico","ぴーちゃん":"hachi","俺様ぴーちゃん":"hachi","ぴーちゃんのどじ":"hachi","威張りん坊":"hachi","すみれこ":"girl","小林董子":"girl","すみれっち":"girl2","れっちれち":"girl2","OtoBridge":"phone","のら猫の目線":"blob","縦書き自由帳":"brush","言葉の和声":"note","しましまクイズ":"scroll","三療カルテ Ver5":"letter","やり過ごす家":"dome","言葉の作曲室":"mic","二十二枚の指示書":"scroll","境の家":"window","山も谷も豊かな家":"house","Kongetsu House":"boxes","RESOLVED → 1":"crystal","多領域の系譜":"frame","言築家":"person","電柱の詩路":"pole","大蛙美術館":"frog","膿む映画館":"popcorn","コロッセオの塔":"tower","少し外に出られる家":"house","二つの器の家":"bowl","10の暮らし":"apartment","水冠の塔":"tower","幾何学的滝行建築":"falls","素御":"phone","斜めの家":"house","森の情景":"tree","ボロメオの寝所":"knot","二条城 本丸":"castle","自由率俳句":"scroll","祈りの手":"hand","豆腐の角":"tofu","AIは筆":"brush","志向縁占い":"crystal","城の図面":"scroll","ネットリテラシー":"phone","一本の傘":"umbrella","ふたつの窓":"window","干された町":"laundry","ワケル":"mic","街の幾何学":"apartment","箱をずらした家":"boxes","英会話ラボ":"mic","路地の洗濯物":"laundry","ここに在る館":"house","円錐台の集合住宅":"cone","気分の便り":"letter","温室のサナトリウム":"dome","語る画像":"frame","パヴァーヌの建築":"note","あわいの家":"house","問いとト書き":"scroll","晴盲のカルテ":"letter","Japanese Lab":"mic","顕現志向":"newspaper","EN新聞":"newspaper","概念象形アート":"frame","腐土の間":"tree","三本の塔":"towers","顕現主義":"crystal","島津耕造":"person","クルカジ（みかん）":"mikan","みかんの建築動画":"frame","みかんの祈り":"hand","みかんのログ":"scroll","みかんの歩合":"mikan","消尽":"crystal","エラー":"phone","恩返し":"hand","養生シート":"laundry","解体工事":"boxes","二条城の石垣":"castle","太宰治賞の封筒":"letter","オモコロへの名乗り":"phone","業務委託の原稿":"scroll","喫茶店の PV":"frame","写真三十五枚":"frame","CAD図面":"scroll","定例会議の目録":"newspaper","カセットテープ":"mic","深夜の議論":"phone","行人":"scroll","球体の温室":"dome","AI議事録":"mic","ローカルの素御":"phone","樹冠の展示室":"tree","色分けの哲学":"apartment","シナリオゲーム化":"phone","設計台帳":"scroll","八千代市への企画書":"letter","読み上げ対応":"mic","浮く塔":"tower","灯守の家":"house","句集十五句":"popcorn","創業計画書":"newspaper","アンビエント":"note","任侠":"person","レム":"crystal","週間ダイジェスト":"frame","MVの絵コンテ":"frame","自分の運動":"towers","師との出会い":"hand","第六感の付箋":"letter","模倣しない":"window","前作を越える":"brush","使命":"tower","匂いのない花":"tree","㍕（しまづ）":"person","夜札":"boxes","AIでしか生まれない美":"brush","亀川安行":"brush","寺社の図面":"castle","朝までの配信":"phone","できたよ帳":"letter","文庫めくり":"scroll","マテーラの洞窟":"dome","空想力学":"note","敷地から立つ建築":"boxes","八千代台駅前":"apartment","こたえ帳":"letter","住む機会を作る":"house","KS計画研究所":"towers","前衛":"crystal","タイへの旅":"frame"};
+const PIC={"満開のすみれこ":"girl","笑い上戸のすみれっち":"girl2","にこにこれちれち":"girl2","菫の花畑":"girl","すみれ色の夜":"girl","董子の短歌":"girl","すみれ色のウェブ":"girl2","笑顔の大掃除":"girl","菫の花がさ":"girl2","こあちゃん":"calico","三毛のこあちゃん":"calico","こあちゃんの知恵":"calico","こあちゃんのずる賢さ":"calico","聡いまなざし":"calico","ぴーちゃん":"hachi","俺様ぴーちゃん":"hachi","ぴーちゃんのどじ":"hachi","威張りん坊":"hachi","すみれこ":"girl","小林董子":"girl","すみれっち":"girl2","れっちれち":"girl2","OtoBridge":"phone","のら猫の目線":"blob","縦書き自由帳":"brush","言葉の和声":"note","しましまクイズ":"scroll","三療カルテ Ver5":"letter","やり過ごす家":"dome","言葉の作曲室":"mic","二十二枚の指示書":"scroll","境の家":"window","山も谷も豊かな家":"house","Kongetsu House":"boxes","RESOLVED → 1":"crystal","多領域の系譜":"frame","言築家":"person","電柱の詩路":"pole","大蛙美術館":"frog","膿む映画館":"popcorn","コロッセオの塔":"tower","少し外に出られる家":"house","二つの器の家":"bowl","10の暮らし":"apartment","水冠の塔":"tower","幾何学的滝行建築":"falls","素御":"phone","斜めの家":"house","森の情景":"tree","ボロメオの寝所":"knot","二条城 本丸":"castle","自由率俳句":"scroll","祈りの手":"hand","豆腐の角":"tofu","AIは筆":"brush","志向縁占い":"crystal","城の図面":"scroll","ネットリテラシー":"phone","一本の傘":"umbrella","ふたつの窓":"window","干された町":"laundry","ワケル":"mic","街の幾何学":"apartment","箱をずらした家":"boxes","英会話ラボ":"mic","路地の洗濯物":"laundry","ここに在る館":"house","円錐台の集合住宅":"cone","気分の便り":"letter","温室のサナトリウム":"dome","語る画像":"frame","パヴァーヌの建築":"note","あわいの家":"house","問いとト書き":"scroll","晴盲のカルテ":"letter","Japanese Lab":"mic","顕現志向":"newspaper","EN新聞":"newspaper","概念象形アート":"frame","腐土の間":"tree","三本の塔":"towers","顕現主義":"crystal","島津耕造":"person","クルカジ（みかん）":"mikan","みかんの建築動画":"frame","みかんの祈り":"hand","みかんのログ":"scroll","みかんの歩合":"mikan","消尽":"crystal","エラー":"phone","恩返し":"hand","養生シート":"laundry","解体工事":"boxes","二条城の石垣":"castle","太宰治賞の封筒":"letter","オモコロへの名乗り":"phone","業務委託の原稿":"scroll","喫茶店の PV":"frame","写真三十五枚":"frame","CAD図面":"scroll","定例会議の目録":"newspaper","カセットテープ":"mic","深夜の議論":"phone","行人":"scroll","球体の温室":"dome","AI議事録":"mic","ローカルの素御":"phone","樹冠の展示室":"tree","色分けの哲学":"apartment","シナリオゲーム化":"phone","設計台帳":"scroll","八千代市への企画書":"letter","読み上げ対応":"mic","浮く塔":"tower","灯守の家":"house","句集十五句":"popcorn","創業計画書":"newspaper","アンビエント":"note","任侠":"person","レム":"crystal","週間ダイジェスト":"frame","MVの絵コンテ":"frame","自分の運動":"towers","師との出会い":"hand","第六感の付箋":"letter","模倣しない":"window","前作を越える":"brush","使命":"tower","匂いのない花":"tree","㍕（しまづ）":"person","夜札":"boxes","AIでしか生まれない美":"brush","亀川安行":"brush","寺社の図面":"castle","朝までの配信":"phone","できたよ帳":"letter","文庫めくり":"scroll","マテーラの洞窟":"dome","空想力学":"note","敷地から立つ建築":"boxes","八千代台駅前":"apartment","こたえ帳":"letter","住む機会を作る":"house","KS計画研究所":"towers","前衛":"crystal","タイへの旅":"frame"};
 const PAL={fire:["#FFD9C8","#E0603F"],water:["#D3E5FA","#4386D6"],wind:["#D6F0CB","#4FA86F"],s:["#F7E8B8","#C9952E"],t:["#F2D3E2","#B0507E"]};
 const K="#3A2E2A";
 function face(cx,cy,s,g,h,nk){
@@ -1400,7 +1436,7 @@ function art(c){
   if(ARTC.has(c.n))return ARTC.get(c.n);
   const key=c.t==="m"?c.a:c.t,[B,C]=PAL[key],h=hashStr(c.n);
   const [body,fx,fy,fs,fg]=(SH[PIC[c.n]]||SH.blob)(B,C);
-  const svg=`<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="93" rx="30" ry="4" fill="${K}" opacity=".12"/><g stroke="${K}" stroke-width="3" stroke-linejoin="round">${body}</g>${face(fx,fy,fs,fg,h,!!c.niko)}${ACC[key](C)}</svg>`;
+  const svg=`<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="93" rx="30" ry="4" fill="${K}" opacity=".12"/><g stroke="${K}" stroke-width="3" stroke-linejoin="round">${body}</g>${face(fx,fy,fs,fg,h,!!(c.niko||c.smile))}${ACC[key](C)}</svg>`;
   ARTC.set(c.n,svg);return svg;
 }
 function cardHtml(c,o={}){
@@ -1582,7 +1618,7 @@ function lobby(){
     <div class="panel hl"><h2>恋人や友だちと、1 台で対戦する</h2><p class="hint">いちばん確実な遊び方です。ネットも、アカウントも、招待もいりません。自分のターンが終わったら、スマホを相手に渡すだけ。渡すたびに目かくしの画面が出ます。</p><button id="local">1 台で対戦をはじめる</button></div>
     <div class="panel"><h2>コンピュータと戦う</h2><p class="hint">説明書はいりません。画面の上の案内どおりにタップしていけば遊べます。</p>
       <div class="lvrow" role="radiogroup" aria-label="夜の主の強さ">${LV.map((l,i)=>`<button class="lv${i===cpuLv()?" on":""}" data-lv="${i}" role="radio" aria-checked="${i===cpuLv()}">${l.n}</button>`).join("")}</div>
-      <p class="hint" style="margin:0">${LV[cpuLv()].d}。${cpuLv()===5?`勝つと、ここでしか手に入らない「小林董子」をもらえる（そのあとは、攻撃力 3800〜5000 の作品）。1 手ごとに少し考える時間がかかります。`:cpuLv()===4?`勝つと、ここでしか手に入らない攻撃力 3800〜5000 の作品を 1 枚もらえる（全部そろったら UR）。`:LV[cpuLv()].r?`勝つと ${LV[cpuLv()].r} のカードを 1 枚もらえる（まだ持っていないものから）。`:"勝ってもカードはもらえません。"}</p>
+      <p class="hint" style="margin:0">${LV[cpuLv()].d}。${cpuLv()===5?`勝つと、ここでしか手に入らない「小林董子」「すみれ色の夜」をもらえる（そのあとは、攻撃力 3800〜5000 の作品）。1 手ごとに少し考える時間がかかります。`:cpuLv()===4?`勝つと、ここでしか手に入らない攻撃力 3800〜5000 の作品を 1 枚もらえる（全部そろったら UR）。`:LV[cpuLv()].r?`勝つと ${LV[cpuLv()].r} のカードを 1 枚もらえる（まだ持っていないものから）。`:"勝ってもカードはもらえません。"}</p>
       <button id="cpu">「${LV[cpuLv()].n}」ではじめる</button></div>
     <div class="panel"><h2>オンラインで対戦する</h2>
       <div><label for="code">部屋の番号（二人で同じものを入れる）</label><input type="text" id="code" inputmode="numeric" maxlength="12" value="${esc(draft.code)}"></div>
@@ -1862,6 +1898,8 @@ function evText(ev,prev){
     case "buff":return {t:`${X}の作品の攻撃力が 500 上がった`};
     case "negate":return {t:ev.what==="spell"?"言葉は罠で打ち消された":"攻撃は罠で止められた"};
     case "fizzle":return {t:"効く相手がいなかった"};
+    case "charm":return {t:`${cn(ev.id)}が、にこにこにさそわれて${NM(ev.side)}の場に来た`,c:"tr"};
+    case "fbuff":return {t:`${NM(ev.side)}のにこにこした女の札 ${ev.n} 枚の攻撃力が ${ev.amt} 上がった`};
     case "steal":return {t:`${NM(ev.side)}が、相手の手札から ${ev.n} 枚こっそりもらった`,c:"tr"};
     case "doji":return {t:`${cn(ev.id)}は転んでしまった。攻撃は空振り`};
     case "follow":return {t:`${cn(ev.id)}が、こあちゃんの後をついてきた`};
@@ -1909,6 +1947,8 @@ async function fx(ev){
       await sleep(480);break}
     case "spell":{const c=card(s,ev.id);render(s);await fieldCardFx(c,sd,"言葉を使った");break}
     case "fizzle":await banner("不発","効く相手がいませんでした","--mute",300);break;
+    case "charm":flash("#C9B2F0",.5);await banner("にこにこ",`${card(s,ev.id).n}が、こちらの仲間になった`,"--wind",650);render(s);break;
+    case "fbuff":render(s);await banner("すみれ色",`にこにこした女の札の攻撃力 +${ev.amt}`,"--wind",500);break;
     case "steal":shake(6);await banner("ずる賢い",`手札を ${ev.n} 枚、こっそりもらう`,"--fire",550);break;
     case "doji":shake(10);await banner("どじっこ","ぴーちゃんが転んだ！ 攻撃は空振り","--water",600);break;
     case "follow":await banner("ついていく","ぴーちゃんが、こあちゃんの後をついてきた","--water",550);break;
