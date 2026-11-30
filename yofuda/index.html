@@ -328,6 +328,16 @@ const CARDS=[
  {n:"小林董子",g:"董",t:"m",a:"wind",atk:3700,star:1,niko:"F",slayNiko:"M",on:"nikobreak",od:"相手の場の、にこにこした男の札をすべて倒す（いなければ、相手の作品すべての攻撃力を -300）",blast:800,rare:"UR",kyoku:1,f:"短歌をよみ、ウェブをデザインする人。三十一文字のまなざしに見つめられると、にこにこした男たちは場にいられない。"},
  {n:"すみれっち",g:"菫",t:"m",a:"fire",atk:2600,niko:"F",slayNiko:"M",double:1,on:"nikobreak",od:"相手の場の、にこにこした男の札をすべて倒す（いなければ、相手の作品すべての攻撃力を -300）",rare:"SR",f:"にこにこしながら、すばやく二度とびかかる。呼ばれ方がかわいくなるほど、強くなる。"},
  {n:"れっちれち",g:"菫",t:"m",a:"water",atk:2400,niko:"F",slayNiko:"M",pierce:1,blast:600,on:"nikobreak",od:"相手の場の、にこにこした男の札をすべて倒す（いなければ、相手の作品すべての攻撃力を -300）",rare:"SR",f:"「れっちれち」と呼ばれると、にこにこが止まらない。その笑顔は、どんな罠もすりぬける。"},
+ // ---- 猫の札。三毛猫のこあちゃん（賢い・ずる賢い・聡い）と、ハチワレのぴーちゃん（どじっこ・威張りん坊・俺様・こあちゃんの後をついていく） ----
+ {n:"こあちゃん",g:"三",t:"m",a:"fire",atk:2300,koa:1,on:"steal",od:"相手の手札から 1 枚、こっそり自分の手札にもらう",rare:"SR",f:"三毛猫のこあちゃん。ずる賢いので、相手が持っているものを、気づかれないうちにもらっていく。"},
+ {n:"三毛のこあちゃん",g:"三",t:"m",a:"fire",atk:3300,star:1,koa:1,pierce:1,on:"expose",od:"相手が伏せている罠をすべて壊す",rare:"UR",f:"聡いこあちゃんは、伏せられた罠をぜんぶ見抜く。見抜かれた罠は、もう効かない。"},
+ {n:"こあちゃんの知恵",g:"知",t:"s",e:"tutor",d:"山札の中でいちばん強い作品を 1 枚、手札に加える。",rare:"R",f:"賢いこあちゃんは、いちばん頼れる仲間がどこにいるか、ちゃんと知っている。"},
+ {n:"こあちゃんのずる賢さ",g:"狡",t:"s",e:"steal",v:2,d:"相手の手札から 2 枚、こっそり自分の手札にもらう。",rare:"SR",f:"知らん顔をして、いちばんおいしいところを持っていく。"},
+ {n:"聡いまなざし",g:"聡",t:"t",e:"counter",d:"相手が言葉の札を使ったら、それを打ち消す（効かなくなる）。",rare:"R",f:"こあちゃんの聡い目。言葉のうらにあるたくらみを、ひと目で見抜く。"},
+ {n:"ぴーちゃん",g:"八",t:"m",a:"water",atk:2600,doji:1,follow:1,rare:"SR",f:"ハチワレのぴーちゃん。俺様で、強い。でも、どじっこ。いつもこあちゃんの後をついていく。"},
+ {n:"俺様ぴーちゃん",g:"俺",t:"m",a:"water",atk:3500,star:1,doji:1,on:"weaken",ov:500,od:"相手の場の作品すべての攻撃力を -500",rare:"UR",f:"「俺様だぞ」。威張りん坊のぴーちゃんにいばられると、みんな小さくなる。ただし、ときどき転ぶ。"},
+ {n:"ぴーちゃんのどじ",g:"転",t:"s",e:"error",d:"何が起きるかわからない。8 つの効果のどれか 1 つが出る。",rare:"R",f:"どじっこのぴーちゃん。何をしでかすか、本人にもわからない。"},
+ {n:"威張りん坊",g:"威",t:"s",e:"buff",v:1000,d:"自分の場でいちばん強い作品の攻撃力を +1000（ずっと）。",rare:"SR",f:"ぴーちゃんは威張りん坊。胸をはると、ほんとうに強くなった気がする。"},
 ];
 const BASE_N=26, DMIN=20, DMAX=30;
 const REWARDS=[...Array(20).keys()].map(i=>26+i), PER=1;
@@ -362,7 +372,7 @@ function cpuDeck(lv){
   while(k<4&&sts.length&&pos>=0){if(CARDS[d[pos]].t!=="m"&&!CARDS[d[pos]].st){d[pos]=sts.shift();k++}pos--}
   return d;
 }
-const ABIL=c=>[c.on?["出たとき",c.od]:null,c.pay?["歩合","攻撃で相手の命を減らすか盾を割ったら、1 枚引く"]:null,c.joke?["笑い","戦いで負けて命が減るときは、かわりに同じだけ命がふえる"]:null,(c.slay||c.slayNiko)?["天敵",slayText(c)]:null,weakTo(c).length?["苦手",`「${weakTo(c).join("」「")}」との戦いでは必ず負ける`]:null,c.niko?["にこにこ",c.niko==="M"?"にこにこした男の札。にこにこした女の札に狙われる":"にこにこした女の札。にこにこした男の札を狙う"]:null,c.st?["S・トリガー",c.t==="m"?"盾から出たとき、ただで場に出る（場があいていれば）":c.t==="t"?"盾から出たとき、ただで伏せられる":"盾から出たとき、ただで発動する"]:null,c.double?["連撃","1 ターンに 2 回攻撃できる"]:null,c.pierce?["貫通","相手の罠が効かない（出したときも、攻撃したときも）"]:null,c.blast?["開幕",`場に出たとき、相手の命を ${c.blast} 減らす`]:null].filter(Boolean);
+const ABIL=c=>[c.on?["出たとき",c.od]:null,c.pay?["歩合","攻撃で相手の命を減らすか盾を割ったら、1 枚引く"]:null,c.joke?["笑い","戦いで負けて命が減るときは、かわりに同じだけ命がふえる"]:null,(c.slay||c.slayNiko)?["天敵",slayText(c)]:null,weakTo(c).length?["苦手",`「${weakTo(c).join("」「")}」との戦いでは必ず負ける`]:null,c.doji?["どじっこ","攻撃するとき、4 回に 1 回くらい転んで、攻撃が空振りになる"]:null,c.follow?["ついていく","こあちゃんが場に出たとき、手札にいれば、いっしょに場に出る（場があいていれば）"]:null,c.niko?["にこにこ",c.niko==="M"?"にこにこした男の札。にこにこした女の札に狙われる":"にこにこした女の札。にこにこした男の札を狙う"]:null,c.st?["S・トリガー",c.t==="m"?"盾から出たとき、ただで場に出る（場があいていれば）":c.t==="t"?"盾から出たとき、ただで伏せられる":"盾から出たとき、ただで発動する"]:null,c.double?["連撃","1 ターンに 2 回攻撃できる"]:null,c.pierce?["貫通","相手の罠が効かない（出したときも、攻撃したときも）"]:null,c.blast?["開幕",`場に出たとき、相手の命を ${c.blast} 減らす`]:null].filter(Boolean);
 const NIKO={M:"にこにこした男の札（島津耕造・㍕ など）",F:"にこにこした女の札（すみれこ たち）"};
 const SLAYS=(ca,cd)=>!!((ca.slay&&[].concat(ca.slay).includes(cd.n))||(ca.slayNiko&&cd.niko===ca.slayNiko));
 function slayText(c){const t=[...[].concat(c.slay||[]).map(n=>`「${n}」`),...(c.slayNiko?[NIKO[c.slayNiko]]:[])];return `${t.join("・")}との戦いでは必ず勝つ（相手の「笑い」も効かない）`}
@@ -849,6 +859,31 @@ const QUIZ=[ // [question, correct, wrong, wrong, wrong]
 ["夜札で、作品「山も谷も豊かな家」が場に出たときの効果は？", "自分の命を 2000 ふやす", "自分の場の作品すべての攻撃力を +200", "相手の場の、にこにこした男の札をすべて倒す（いなければ、相手の作品すべての攻撃力を -300）", "自分と相手の場の札（作品も伏せた罠も）をすべて壊す。自分も壊れる。クルカジだけは笑って残る"],
 ["夜札で、言葉の札「AIは筆」の効果は？", "自分の場でいちばん強い作品の攻撃力を +500（ずっと）", "自分の場の作品すべての攻撃力を +400（ずっと）", "自分の場の作品 1 つにつき、相手の命を 400 減らす", "相手の命を 1500 減らす"],
 ["夜札で、罠「アンビエント」が発動したときの効果は？", "相手の作品が攻撃してきたら、その攻撃を止める（だれも倒れない）", "相手の作品が攻撃してきたら、その攻撃を止めて、自分の命を 500 ふやす", "相手が攻撃力 1500 以上の作品を出したら、その作品を倒す", "相手の作品が攻撃してきたら、その作品を倒す"],
+["三毛猫の名前は？", "こあちゃん", "ぴーちゃん", "みかん", "すみれこ"],
+["ハチワレの猫の名前は？", "ぴーちゃん", "こあちゃん", "レム", "㍕"],
+["こあちゃんの毛の色は？", "三毛", "ハチワレ", "まっ白", "まっ黒"],
+["ぴーちゃんの毛の模様は？", "ハチワレ（黒と白）", "三毛", "茶トラ", "まっ白"],
+["こあちゃんの性格にあてはまるのは？", "賢い・ずる賢い・聡い", "どじっこ", "威張りん坊", "いつも寝ている"],
+["ぴーちゃんの性格にあてはまるのは？", "どじっこで、威張りん坊の俺様", "賢くて聡い", "ずる賢い", "とてもおとなしい"],
+["ぴーちゃんは、いつもだれの後をついていく？", "こあちゃん", "島津耕造", "クルカジ", "知らない猫"],
+["ぴーちゃんのように、顔の黒い毛が八の字に分かれた模様を何という？", "ハチワレ", "三毛", "キジトラ", "サバトラ"],
+["ぴーちゃんの鼻の色は？", "ピンク", "黒", "茶色", "青"],
+["夜札で、作品「こあちゃん」が場に出ると？", "相手の手札から 1 枚、こっそりもらう", "自分の命が減る", "山札が消える", "相手が 2 枚引く"],
+["こあちゃんの「ずる賢い」は、夜札でどんな効果になった？", "相手の手札をこっそりもらう", "自分の手札を捨てる", "命を半分にする", "何も起きない"],
+["こあちゃんの「聡い」は、夜札でどんな効果になった？", "伏せた罠や、言葉のたくらみを見抜く", "転んで空振りする", "いばって強くなる", "眠ってしまう"],
+["こあちゃんの「賢い」は、夜札でどんな言葉の札になった？", "山札でいちばん強い作品を手札に加える「こあちゃんの知恵」", "相手の命を 2500 減らす「前衛」", "盾を割る「解体工事」", "命をふやす「祈りの手」"],
+["ぴーちゃんの札の「どじっこ」の力は？", "攻撃するとき、4 回に 1 回くらい転んで空振りする", "2 回攻撃できる", "罠が効かない", "負けても命がふえる"],
+["ぴーちゃんの札の「ついていく」の力は？", "こあちゃんが場に出ると、手札からいっしょに出てくる", "こあちゃんを倒す", "山札の上にもどる", "相手の場に移る"],
+["「俺様ぴーちゃん」が場に出ると？", "相手の場の作品すべての攻撃力が 500 下がる", "自分の命が 500 減る", "ぴーちゃんが逃げる", "手札が増える"],
+["言葉の札「ぴーちゃんのどじ」の効果は？", "何が起きるかわからない", "必ず相手を倒す", "必ず命がふえる", "何も起きない"],
+["言葉の札「威張りん坊」の効果は？", "自分の場でいちばん強い作品の攻撃力を +1000", "相手の盾を 2 枚割る", "自分の手札を全部捨てる", "相手の命を 800 減らす"],
+["「三毛のこあちゃん」の力は？", "罠が効かず、出たときに伏せた罠をすべて壊す", "転んで空振りする", "負けても命がふえる", "1 ターンに 3 回攻撃"],
+["罠「聡いまなざし」が発動するのは？", "相手が言葉の札を使ったとき", "自分が攻撃したとき", "ターンのはじめ", "盾が割れたとき"],
+["言葉の札「こあちゃんのずる賢さ」の効果は？", "相手の手札から 2 枚、こっそりもらう", "自分の手札を 2 枚捨てる", "山札から 2 枚引く", "相手の命を 2000 減らす"],
+["こあちゃんとぴーちゃん、どちらが前を歩く？", "こあちゃん", "ぴーちゃん", "いつも並んで歩かない", "どちらも歩かない"],
+["ぴーちゃんは威張っているけれど、ときどき何をしてしまう？", "どじをして転ぶ", "こあちゃんを追い越す", "空を飛ぶ", "泳ぐ"],
+["夜札で、こあちゃんの札の属性は？", "炎", "水", "草", "なし"],
+["夜札で、ぴーちゃんの札の属性は？", "水", "炎", "草", "なし"],
 ];
 const TRIG={pit:"強い作品が出たら",mirror:"攻撃されたら",guard:"攻撃されたら",guarddraw:"攻撃されたら",guardheal:"攻撃されたら",revenge:"倒されたら",record:"倒されたら",counter:"言葉を使われたら"};
 const LP0=8000, HAND0=5, TYPE={m:"作品",s:"言葉",t:"罠"};
@@ -946,6 +981,9 @@ function apply(s,a){
       if(!k)E("fizzle");return false}
     if(e==="nikobreak"){const hit=s.mon[op].map((m,i)=>m&&card(s,m.id).niko==="M"?i:-1).filter(i=>i>=0);E("nikobreak",{side:sd,n:hit.length});
       if(hit.length){hit.forEach(i=>kill(op,i));return false}return doEff(sd,"weaken",300,c)}
+    if(e==="steal"){if(!s.hand[op].length){E("fizzle");return false}let k=0;
+      for(let i=0;i<(v||1)&&s.hand[op].length;i++){const j=Math.floor(rng(hashStr((s.seed||0)+"|steal|"+s.turn+"|"+sd+"|"+i+"|"+s.hand[op].length+"|"+s.hand[sd].length))()*s.hand[op].length);s.hand[sd].push(s.hand[op].splice(j,1)[0]);k++}
+      E("steal",{side:sd,n:k});return false}
     if(e==="perMon"){const n=s.mon[sd].filter(Boolean).length;if(!n){E("fizzle");return false}return dmg(op,n*(v||400))}
     if(e==="shoujin"){const h=s.hand[sd].length;if(!h){E("fizzle");return false}s.grave[sd].push(...s.hand[sd]);s.hand[sd]=[];E("discard",{side:sd,n:h});return dmg(op,h*(v||500))}
     if(e==="shieldadd"){let k=0;for(let i=0;i<(v||1);i++){const id=s.deck[sd].shift();if(id){s.shield[sd].push(id);k++}}if(k)E("shieldadd",{side:sd,n:k});else E("fizzle");return false}
@@ -971,6 +1009,8 @@ function apply(s,a){
     if(c.atk>=1500&&!c.pierce&&fire(o,"pit")){kill(me,slot);return ev}
     if(c.on){E("ability",{slot,id:x});if(doEff(me,c.on,c.ov,c))return ev}
     if(c.blast)dmg(o,c.blast);
+    if(c.koa){const f=s.hand[me].find(h=>card(s,h).follow),fs=s.mon[me].indexOf(null);
+      if(f&&fs>=0){s.hand[me]=s.hand[me].filter(h=>h!==f);s.mon[me][fs]={id:f,atk:card(s,f).atk,done:false};E("follow",{id:f});E("summon",{slot:fs,id:f,star:false})}}
   }else if(t==="P"){
     const c=card(s,x);s.hand[me]=s.hand[me].filter(h=>h!==x);s.grave[me].push(x);E("spell",{id:x});
     if(fire(o,"counter")){E("negate",{what:"spell"});return ev}
@@ -980,6 +1020,7 @@ function apply(s,a){
     const slot=s.trap[me].indexOf(null);s.hand[me]=s.hand[me].filter(h=>h!==x);s.trap[me][slot]=x;E("set",{slot,id:x});
   }else if(t==="A"){
     const m=s.mon[me][x],mc=card(s,m.id);m.used=(m.used||0)+1;m.done=m.used>=(mc.double?2:1);E("attack",{from:x,to:y});
+    if(mc.doji&&rng(hashStr((s.seed||0)+"|doji|"+s.turn+"|"+me+"|"+x+"|"+m.used+"|"+s.lp.A+"|"+s.lp.B))()<0.25){E("doji",{slot:x,id:m.id});return ev}
     if(!mc.pierce){
       if(fire(o,"mirror")){kill(me,x);return ev}
       const gd=fireAny(o,["guard","guarddraw","guardheal"]);
@@ -1021,6 +1062,7 @@ function ai(s,me){
   const find=e=>H.find(id=>card(s,id).e===e);
   let id;
   if((id=find("draw")))return ["P",id];
+  if((id=find("steal"))&&s.hand[o].length)return ["P",id];
   if(s.lp[me]<5000&&(id=find("heal")))return ["P",id];
   const myBest=strongest(s,me),opBest=strongest(s,o);
   if((id=find("bolt"))&&opBest>=0&&(myBest<0||s.mon[o][opBest].atk>=s.mon[me][myBest].atk))return ["P",id];
@@ -1292,7 +1334,7 @@ function toLobby(){clearTimeout(cpuTimer);queue=[];pjStop();if(named){named.leav
 /* ================= render ================= */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* ================= chibi card art (inline SVG, no images) ================= */
-const PIC={"すみれこ":"girl","小林董子":"girl","すみれっち":"girl2","れっちれち":"girl2","OtoBridge":"phone","のら猫の目線":"blob","縦書き自由帳":"brush","言葉の和声":"note","しましまクイズ":"scroll","三療カルテ Ver5":"letter","やり過ごす家":"dome","言葉の作曲室":"mic","二十二枚の指示書":"scroll","境の家":"window","山も谷も豊かな家":"house","Kongetsu House":"boxes","RESOLVED → 1":"crystal","多領域の系譜":"frame","言築家":"person","電柱の詩路":"pole","大蛙美術館":"frog","膿む映画館":"popcorn","コロッセオの塔":"tower","少し外に出られる家":"house","二つの器の家":"bowl","10の暮らし":"apartment","水冠の塔":"tower","幾何学的滝行建築":"falls","素御":"phone","斜めの家":"house","森の情景":"tree","ボロメオの寝所":"knot","二条城 本丸":"castle","自由率俳句":"scroll","祈りの手":"hand","豆腐の角":"tofu","AIは筆":"brush","志向縁占い":"crystal","城の図面":"scroll","ネットリテラシー":"phone","一本の傘":"umbrella","ふたつの窓":"window","干された町":"laundry","ワケル":"mic","街の幾何学":"apartment","箱をずらした家":"boxes","英会話ラボ":"mic","路地の洗濯物":"laundry","ここに在る館":"house","円錐台の集合住宅":"cone","気分の便り":"letter","温室のサナトリウム":"dome","語る画像":"frame","パヴァーヌの建築":"note","あわいの家":"house","問いとト書き":"scroll","晴盲のカルテ":"letter","Japanese Lab":"mic","顕現志向":"newspaper","EN新聞":"newspaper","概念象形アート":"frame","腐土の間":"tree","三本の塔":"towers","顕現主義":"crystal","島津耕造":"person","クルカジ（みかん）":"mikan","みかんの建築動画":"frame","みかんの祈り":"hand","みかんのログ":"scroll","みかんの歩合":"mikan","消尽":"crystal","エラー":"phone","恩返し":"hand","養生シート":"laundry","解体工事":"boxes","二条城の石垣":"castle","太宰治賞の封筒":"letter","オモコロへの名乗り":"phone","業務委託の原稿":"scroll","喫茶店の PV":"frame","写真三十五枚":"frame","CAD図面":"scroll","定例会議の目録":"newspaper","カセットテープ":"mic","深夜の議論":"phone","行人":"scroll","球体の温室":"dome","AI議事録":"mic","ローカルの素御":"phone","樹冠の展示室":"tree","色分けの哲学":"apartment","シナリオゲーム化":"phone","設計台帳":"scroll","八千代市への企画書":"letter","読み上げ対応":"mic","浮く塔":"tower","灯守の家":"house","句集十五句":"popcorn","創業計画書":"newspaper","アンビエント":"note","任侠":"person","レム":"crystal","週間ダイジェスト":"frame","MVの絵コンテ":"frame","自分の運動":"towers","師との出会い":"hand","第六感の付箋":"letter","模倣しない":"window","前作を越える":"brush","使命":"tower","匂いのない花":"tree","㍕（しまづ）":"person","夜札":"boxes","AIでしか生まれない美":"brush","亀川安行":"brush","寺社の図面":"castle","朝までの配信":"phone","できたよ帳":"letter","文庫めくり":"scroll","マテーラの洞窟":"dome","空想力学":"note","敷地から立つ建築":"boxes","八千代台駅前":"apartment","こたえ帳":"letter","住む機会を作る":"house","KS計画研究所":"towers","前衛":"crystal","タイへの旅":"frame"};
+const PIC={"こあちゃん":"calico","三毛のこあちゃん":"calico","こあちゃんの知恵":"calico","こあちゃんのずる賢さ":"calico","聡いまなざし":"calico","ぴーちゃん":"hachi","俺様ぴーちゃん":"hachi","ぴーちゃんのどじ":"hachi","威張りん坊":"hachi","すみれこ":"girl","小林董子":"girl","すみれっち":"girl2","れっちれち":"girl2","OtoBridge":"phone","のら猫の目線":"blob","縦書き自由帳":"brush","言葉の和声":"note","しましまクイズ":"scroll","三療カルテ Ver5":"letter","やり過ごす家":"dome","言葉の作曲室":"mic","二十二枚の指示書":"scroll","境の家":"window","山も谷も豊かな家":"house","Kongetsu House":"boxes","RESOLVED → 1":"crystal","多領域の系譜":"frame","言築家":"person","電柱の詩路":"pole","大蛙美術館":"frog","膿む映画館":"popcorn","コロッセオの塔":"tower","少し外に出られる家":"house","二つの器の家":"bowl","10の暮らし":"apartment","水冠の塔":"tower","幾何学的滝行建築":"falls","素御":"phone","斜めの家":"house","森の情景":"tree","ボロメオの寝所":"knot","二条城 本丸":"castle","自由率俳句":"scroll","祈りの手":"hand","豆腐の角":"tofu","AIは筆":"brush","志向縁占い":"crystal","城の図面":"scroll","ネットリテラシー":"phone","一本の傘":"umbrella","ふたつの窓":"window","干された町":"laundry","ワケル":"mic","街の幾何学":"apartment","箱をずらした家":"boxes","英会話ラボ":"mic","路地の洗濯物":"laundry","ここに在る館":"house","円錐台の集合住宅":"cone","気分の便り":"letter","温室のサナトリウム":"dome","語る画像":"frame","パヴァーヌの建築":"note","あわいの家":"house","問いとト書き":"scroll","晴盲のカルテ":"letter","Japanese Lab":"mic","顕現志向":"newspaper","EN新聞":"newspaper","概念象形アート":"frame","腐土の間":"tree","三本の塔":"towers","顕現主義":"crystal","島津耕造":"person","クルカジ（みかん）":"mikan","みかんの建築動画":"frame","みかんの祈り":"hand","みかんのログ":"scroll","みかんの歩合":"mikan","消尽":"crystal","エラー":"phone","恩返し":"hand","養生シート":"laundry","解体工事":"boxes","二条城の石垣":"castle","太宰治賞の封筒":"letter","オモコロへの名乗り":"phone","業務委託の原稿":"scroll","喫茶店の PV":"frame","写真三十五枚":"frame","CAD図面":"scroll","定例会議の目録":"newspaper","カセットテープ":"mic","深夜の議論":"phone","行人":"scroll","球体の温室":"dome","AI議事録":"mic","ローカルの素御":"phone","樹冠の展示室":"tree","色分けの哲学":"apartment","シナリオゲーム化":"phone","設計台帳":"scroll","八千代市への企画書":"letter","読み上げ対応":"mic","浮く塔":"tower","灯守の家":"house","句集十五句":"popcorn","創業計画書":"newspaper","アンビエント":"note","任侠":"person","レム":"crystal","週間ダイジェスト":"frame","MVの絵コンテ":"frame","自分の運動":"towers","師との出会い":"hand","第六感の付箋":"letter","模倣しない":"window","前作を越える":"brush","使命":"tower","匂いのない花":"tree","㍕（しまづ）":"person","夜札":"boxes","AIでしか生まれない美":"brush","亀川安行":"brush","寺社の図面":"castle","朝までの配信":"phone","できたよ帳":"letter","文庫めくり":"scroll","マテーラの洞窟":"dome","空想力学":"note","敷地から立つ建築":"boxes","八千代台駅前":"apartment","こたえ帳":"letter","住む機会を作る":"house","KS計画研究所":"towers","前衛":"crystal","タイへの旅":"frame"};
 const PAL={fire:["#FFD9C8","#E0603F"],water:["#D3E5FA","#4386D6"],wind:["#D6F0CB","#4FA86F"],s:["#F7E8B8","#C9952E"],t:["#F2D3E2","#B0507E"]};
 const K="#3A2E2A";
 function face(cx,cy,s,g,h,nk){
@@ -1309,6 +1351,8 @@ function face(cx,cy,s,g,h,nk){
 }
 const VIO=(x,y)=>`<g stroke="none">${[0,72,144,216,288].map(a=>`<ellipse cx="${x}" cy="${y-5}" rx="3.6" ry="5.4" fill="#8E6CC8" transform="rotate(${a} ${x} ${y})"/>`).join("")}<circle cx="${x}" cy="${y}" r="2.6" fill="#FFD54A"/></g>`;
 const SH={ // each returns [body svg, face cx, cy, scale, eye gap]
+ calico:(B,C)=>[`<path d="M24 34 L28 12 L42 26Z M76 34 L72 12 L58 26Z" fill="#FFFFFF"/><path d="M58 26 L72 12 L76 34Z" fill="#2B2522"/><path d="M22 92 Q16 60 30 52 L70 52 Q84 60 78 92Z" fill="#FFFFFF"/><path d="M22 80 Q20 62 34 58 Q40 72 30 92 L24 92Z" fill="#E9A15A" stroke="none"/><path d="M60 60 Q78 58 78 80 Q66 76 60 60Z" fill="#2B2522" stroke="none"/><ellipse cx="50" cy="44" rx="28" ry="24" fill="#FFFFFF"/><path d="M50 20 Q74 20 77 42 Q66 34 56 40 Q52 30 50 20Z" fill="#2B2522" stroke="none"/><path d="M50 20 Q28 20 23 40 Q34 30 44 36 Q46 26 50 20Z" fill="#E9A15A" stroke="none"/><circle cx="50" cy="52" r="2.2" fill="#F4A6B0" stroke="none"/>`,50,46,.9,10],
+ hachi:(B,C)=>[`<path d="M24 34 L28 12 L42 26Z M76 34 L72 12 L58 26Z" fill="#2B2522"/><path d="M22 92 Q16 60 30 52 L70 52 Q84 60 78 92Z" fill="#FFFFFF"/><path d="M22 92 Q18 70 30 62 Q36 80 34 92Z M78 92 Q82 70 70 62 Q64 80 66 92Z" fill="#2B2522" stroke="none"/><ellipse cx="50" cy="44" rx="28" ry="24" fill="#2B2522"/><path d="M50 28 Q38 48 28 56 Q50 72 72 56 Q62 48 50 28Z" fill="#FFFFFF" stroke="none"/><path d="M47 51 L53 51 L50 54Z" fill="#F4A6B0" stroke="none"/><circle cx="56" cy="58" r="1.6" fill="#2B2522" stroke="none"/><circle cx="37" cy="43" r="6" fill="#FFF6DA" stroke="none"/><circle cx="63" cy="43" r="6" fill="#FFF6DA" stroke="none"/>`,50,44,.85,13],
  girl:(B,C)=>[`<path d="M20 58 Q16 92 30 94 L70 94 Q84 92 80 58 Q76 24 50 22 Q24 24 20 58Z" fill="${K}"/><path d="M28 98 Q30 72 50 70 Q70 72 72 98Z" fill="${C}"/><circle cx="50" cy="46" r="24" fill="#FFE3CF"/><path d="M26 46 Q24 18 50 18 Q76 18 74 46 Q68 30 54 29 Q46 36 26 46Z" fill="${K}"/>${VIO(70,24)}`,50,50,.95,10],
  girl2:(B,C)=>[`<circle cx="30" cy="22" r="10" fill="${K}"/><circle cx="70" cy="22" r="10" fill="${K}"/><path d="M28 98 Q30 72 50 70 Q70 72 72 98Z" fill="${C}"/><circle cx="50" cy="46" r="24" fill="#FFE3CF"/><path d="M26 46 Q24 20 50 20 Q76 20 74 46 Q64 32 50 32 Q36 32 26 46Z" fill="${K}"/>${VIO(30,22)}`,50,50,.95,10],
  house:(B,C)=>[`<rect x="24" y="46" width="52" height="42" rx="9" fill="${B}"/><path d="M14 52 L50 18 L86 52 Q50 44 14 52Z" fill="${C}"/><rect x="62" y="24" width="9" height="16" rx="2" fill="${C}"/>`,50,64,1,11],
@@ -1818,6 +1862,9 @@ function evText(ev,prev){
     case "buff":return {t:`${X}の作品の攻撃力が 500 上がった`};
     case "negate":return {t:ev.what==="spell"?"言葉は罠で打ち消された":"攻撃は罠で止められた"};
     case "fizzle":return {t:"効く相手がいなかった"};
+    case "steal":return {t:`${NM(ev.side)}が、相手の手札から ${ev.n} 枚こっそりもらった`,c:"tr"};
+    case "doji":return {t:`${cn(ev.id)}は転んでしまった。攻撃は空振り`};
+    case "follow":return {t:`${cn(ev.id)}が、こあちゃんの後をついてきた`};
     case "nuke":return {t:`にこにこ自爆：${NM(ev.side)}のすみれこが、場の札をすべて壊す（クルカジだけは残る）`,c:"tr"};
     case "nikobreak":return {t:ev.n?`にこにこ返し：相手の場の、にこにこした男の札 ${ev.n} 枚を倒す`:"にこにこした男の札がいないので、相手の作品の攻撃力を 300 下げる"};
     case "trapbreak":return {t:`${NM(ev.side)}の伏せていた罠${cn(ev.id)}が壊された`,c:"tr"};
@@ -1862,6 +1909,9 @@ async function fx(ev){
       await sleep(480);break}
     case "spell":{const c=card(s,ev.id);render(s);await fieldCardFx(c,sd,"言葉を使った");break}
     case "fizzle":await banner("不発","効く相手がいませんでした","--mute",300);break;
+    case "steal":shake(6);await banner("ずる賢い",`手札を ${ev.n} 枚、こっそりもらう`,"--fire",550);break;
+    case "doji":shake(10);await banner("どじっこ","ぴーちゃんが転んだ！ 攻撃は空振り","--water",600);break;
+    case "follow":await banner("ついていく","ぴーちゃんが、こあちゃんの後をついてきた","--water",550);break;
     case "nuke":flash("#FFFFFF",.8);shake(22);await banner("にこにこ自爆","すみれこの笑顔で、場がまっさらになる","--fire",700);break;
     case "nikobreak":if(ev.n){flash("#F59AA6",.5);shake(10);await banner("にこにこ返し",`にこにこした男の札 ${ev.n} 枚を倒す`,"--water",550)}break;
     case "heal":{render(s);const el=LPel(sd);if(el){const p=ctr(el);burst(p.x,p.y,css("--wind"),40,4);float(el,"+"+ev.amt,"--wind")}countLP(sd,prev.lp[sd],s.lp[sd]);await sleep(700);break}
