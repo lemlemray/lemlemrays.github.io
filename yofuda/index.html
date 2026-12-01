@@ -364,8 +364,12 @@ const LV=[
  {n:"最強",d:"UR の切り札がそろう",r:"UR"},
  {n:"最凶",d:"攻撃力 5000 までの切り札と、手順を何通りも読む頭脳",r:"UR"},
  {n:"極強",d:"すべての札と、AI の頭脳をすべて使う。相手の手を想像し、相手の返しまで読み切る",r:"UR"},
+ {n:"極悪",d:"AI の限界まで読む。何千回もの対戦で鍛えたデッキで、自分のターンの手順を何本もの筋に分けて読み切り、相手の返しまで考える",r:"UR"},
 ];
+/* 極悪のデッキ：「極強」のデッキから始めて、札を 1 枚ずつ入れかえては夜の主どうしで数百回戦わせ、勝ちがふえた入れかえだけを残した */
+const EVIL_DECK=["言築家","すみれ色の夜","多領域の系譜","島津耕造","言葉の作曲室","Kongetsu House","小林董子","れっちれち","すみれっち","のら猫の目線","マテーラの洞窟","浮く塔","縦書き自由帳","敷地から立つ建築","言葉の和声","パヴァーヌの建築","EN新聞","概念象形アート","前衛","タイへの旅","みかんの建築動画","エラー","Japanese Lab","語る画像","任侠","すみれこ","マテーラの洞窟","のら猫の目線","すみれっち","れっちれち"];
 function cpuDeck(lv){
+  if(lv>=6)return EVIL_DECK.map(n=>CARDS.findIndex(c=>c.n===n)).filter(i=>i>=0); // 極悪：対戦をくり返して鍛えたデッキ
   const all=[...CARDS.keys()],pw=i=>{const c=CARDS[i];return c.t==="m"?c.atk+(c.double?600:0)+(c.pierce?400:0)+(c.blast||0):({R:1800,SR:2400,UR:3200}[c.rare]||1200)};
   if(lv===0){ // 弱い作品ばかり。強い言葉や、倒す罠は入れない
     const w=all.filter(i=>i<BASE_N&&(CARDS[i].t==="m"?!CARDS[i].star&&CARDS[i].atk<=1300:["heal","draw","guard"].includes(CARDS[i].e)));
@@ -737,7 +741,7 @@ const QUIZ=[ // [question, correct, wrong, wrong, wrong]
 ["夜札の札の絵は、どんな絵？", "SVG で描いた、ちびキャラ風のデフォルメ", "写真", "油絵", "文字だけ"],
 ["夜札で、ダイレクトアタックを受けた側は？", "1 枚引ける", "1 枚捨てる", "1 回休み", "命が倍になる"],
 ["夜札で、「素御」が必ず勝つ相手は？", "島津耕造", "クルカジ", "二条城 本丸", "夜札"],
-["夜札の夜の主の強さで、いちばん上に加わったのは？", "極強", "最弱", "ふつう", "おまけ"],
+["夜札の夜の主の強さで、いちばん上に加わったのは？", "極悪", "最弱", "ふつう", "おまけ"],
 ["「ふたつの窓」は、どんなゲーム？", "同じ言葉を、ふたりがちがう窓から見る言葉当て", "格闘ゲーム", "かけっこ", "パズル"],
 ["「ふたつの窓」で、入れられるようにした言葉は？", "自分の過去にまつわる言葉", "天気", "数字だけ", "外国語だけ"],
 ["「ふたつの窓」のルール説明は、どのくらいの読みやすさにした？", "中学生にも読める", "大学の論文なみ", "外国語だけ", "説明なし"],
@@ -1234,8 +1238,60 @@ function aiGod(s,me,ms){
   let bi=0;sum.forEach((v,i)=>{if(v>sum[bi])bi=i});
   return acts[bi];
 }
+/* 極悪の夜の主：AI の限界まで読む。（相手の手札・罠・盾・山札は、のぞかない）
+   ・ありうる「世界」をたくさん想像し、同じ世界の上で、すべての手を比べる
+   ・自分のターンの残りの手順を、何本もの筋に分けて最後まで読む（ビーム探索）
+   ・その先の、相手の返しのターンも、相手が 1 手先を読んで最善を打つと考えて読み切る
+   ・見込みのない手は途中で切り捨て、残った手に考える時間を集める（逐次半減）
+   ・転ぶ・奪う・賭けなどの運も、先を知ったつもりにならず、毎回ちがう運で想像する
+   ・どう読んでも負ける形なら、そのときだけ一発逆転の賭けに出る */
+function evilPlan(t,me,B){
+  // t：すでに 1 手打った局面。自分のターンの残りを、B 本の筋で読む。終わった局面を返す
+  let beam=[t],done=[];
+  for(let step=0;step<10&&beam.length;step++){
+    const next=[];
+    for(const u of beam){
+      if(u.over||u.act!==me){done.push(u);continue}
+      const as=legalActs(u,me).filter(a=>a[0]!=="G"&&a[0]!=="F");
+      for(const a of as){const v=clone(u);apply(v,a);v._h=v.over?judgeX(v,me):judgeX(v,me)+(a[0]==="E"?0:40);next.push(v)}
+    }
+    next.sort((x,y)=>y._h-x._h);beam=[];
+    for(const v of next){if(v.over||v.act!==me)done.push(v);else if(beam.length<B)beam.push(v)}
+    done.sort((x,y)=>y._h-x._h);done=done.slice(0,B);
+  }
+  for(const u of beam){apply(u,["E"]);done.push(u)}
+  return done;
+}
+function aiEvil(s,me,ms,cfg){
+  if(s.over||s.act!==me)return ["E"];
+  const canBet=!why(s,me,["G"]);
+  const acts=legalActs(s,me).filter(a=>a[0]!=="G"&&a[0]!=="F");if(acts.length<=1&&!canBet)return acts[0]||["E"];
+  const C=Object.assign({T:ms||1500,W:400,B:2,keep:0.5,every:12},cfg||{});
+  const t0=Date.now(),o=opp(me),sum=acts.map(()=>0);let live=acts.map((a,i)=>i),w=0;QUIET=true;
+  try{
+    while(w<3||(Date.now()-t0<C.T&&w<C.W)){
+      const base=veil(s,me);base.seed=Math.floor(Math.random()*2147483647);
+      for(const i of live){
+        const t=clone(base);apply(t,acts[i]);
+        const ends=t.over||t.act!==me?[t]:evilPlan(clone(t),me,C.B);
+        if(C.mix&&!t.over&&t.act===me){const u=clone(t);playOut(u,me,1);ends.push(u)} // ふだんの打ち方の筋も比べる
+        let top=-Infinity;
+        for(const u of ends){if(!u.over)playOut(u,o,0);const v=judgeX(u,me);if(v>top)top=v}
+        sum[i]+=top;
+      }
+      w++;
+      if(w%C.every===0&&live.length>2){
+        const e=live.filter(i=>acts[i][0]==="E"),rest=live.filter(i=>acts[i][0]!=="E").sort((x,y)=>sum[y]-sum[x]);
+        live=[...rest.slice(0,Math.max(2,Math.ceil(rest.length*C.keep))),...e]; // 「ターンを終える」はいつも比べる
+      }
+    }
+  }finally{QUIET=false}
+  let bi=live[0];for(const i of live)if(sum[i]>sum[bi])bi=i;
+  if(canBet&&sum[bi]/w<-4e6)return ["G"]; // どの筋でもほぼ負け：賭けに出る
+  return acts[bi];
+}
 const enc=a=>a.join("|"), dec=t=>{const p=String(t).split("|");return p[0]==="A"?["A",+p[1],+p[2]]:p};
-if(typeof document==="undefined"){globalThis.YF={newState,apply,ai,aiDeep,aiGod,SLAYS,why,cpuDeck,CARDS,art,DMIN,DMAX,LV};return}
+if(typeof document==="undefined"){globalThis.YF={newState,apply,ai,aiDeep,aiGod,aiEvil,SLAYS,why,cpuDeck,CARDS,art,DMIN,DMAX,LV};return}
 
 /* ================= session ================= */
 const app=document.getElementById("app"),hdr=document.getElementById("hdr");
@@ -1278,9 +1334,9 @@ async function runQueue(){
   if(mode==="cpu"&&cur.over===my)giveWinGift();
   if(mode==="local"&&!cur.over&&cur.act!==my){my=cur.act;showCover(my)}
   render(shown);
-  if(mode==="cpu"&&cur.act!==my&&!cur.over){clearTimeout(cpuTimer);cpuTimer=setTimeout(cpuStep,700+Math.random()*700)}
+  if(mode==="cpu"&&cur.act!==my&&!cur.over){clearTimeout(cpuTimer);cpuTimer=setTimeout(cpuStep,cpuLv()===6?250+Math.random()*300:700+Math.random()*700)}
 }
-function cpuStep(){if(mode!=="cpu"||animating||cur.act===my||cur.over)return;const L=cpuLv();actions.push(enc((L===5?aiGod:L===4?aiDeep:ai)(cur,cur.act)));ingest()}
+function cpuStep(){if(mode!=="cpu"||animating||cur.act===my||cur.over)return;const L=cpuLv();actions.push(enc((L===6?(s,m)=>aiEvil(s,m,1500):L===5?aiGod:L===4?aiDeep:ai)(cur,cur.act)));ingest()}
 function share(){
   const st={side:my,g,a:actions,d:decks[my]};
   if(mode==="room"&&named)named.presence(st).catch(()=>{});
@@ -1358,9 +1414,9 @@ function startCpu(){mode="cpu";my="A";code=String(Math.random());g=0;actions=[];
 const cpuLv=()=>Number.isInteger(save.lvl)&&save.lvl>=0&&save.lvl<LV.length?save.lvl:1;
 let winGift;
 function giveWinGift(){
-  if(winGift!==undefined)return;winGift=null;const tier=LV[cpuLv()].r;if(!tier)return;
+  if(winGift!==undefined)return;winGift=null;if(cpuLv()===6){save.evilWins=(save.evilWins||0)+1;persist()}const tier=LV[cpuLv()].r;if(!tier)return;
   const own=new Set(owned()),order=["UR","SR","R"],from=order.slice(order.indexOf(tier));
-  if(cpuLv()===5){const ky=KYOS().filter(i=>!own.has(i));if(ky.length){winGift=ky[0];save.owned=[...new Set([...(save.owned||[]),winGift])];persist();return}}
+  if(cpuLv()>=5){const ky=KYOS().filter(i=>!own.has(i));if(ky.length){winGift=ky[0];save.owned=[...new Set([...(save.owned||[]),winGift])];persist();return}}
   if(cpuLv()>=4){const ex=EXS().filter(i=>!own.has(i));if(ex.length){winGift=ex[Math.floor(Math.random()*ex.length)];save.owned=[...new Set([...(save.owned||[]),winGift])];persist();return}}
   for(const r of from){const left=POOL().filter(i=>CARDS[i].rare===r&&!own.has(i));if(left.length){winGift=left[Math.floor(Math.random()*left.length)];save.owned=[...new Set([...(save.owned||[]),winGift])];persist();return}}
 }
@@ -1618,7 +1674,7 @@ function lobby(){
     <div class="panel hl"><h2>恋人や友だちと、1 台で対戦する</h2><p class="hint">いちばん確実な遊び方です。ネットも、アカウントも、招待もいりません。自分のターンが終わったら、スマホを相手に渡すだけ。渡すたびに目かくしの画面が出ます。</p><button id="local">1 台で対戦をはじめる</button></div>
     <div class="panel"><h2>コンピュータと戦う</h2><p class="hint">説明書はいりません。画面の上の案内どおりにタップしていけば遊べます。</p>
       <div class="lvrow" role="radiogroup" aria-label="夜の主の強さ">${LV.map((l,i)=>`<button class="lv${i===cpuLv()?" on":""}" data-lv="${i}" role="radio" aria-checked="${i===cpuLv()}">${l.n}</button>`).join("")}</div>
-      <p class="hint" style="margin:0">${LV[cpuLv()].d}。${cpuLv()===5?`勝つと、ここでしか手に入らない「小林董子」「すみれ色の夜」をもらえる（そのあとは、攻撃力 3800〜5000 の作品）。1 手ごとに少し考える時間がかかります。`:cpuLv()===4?`勝つと、ここでしか手に入らない攻撃力 3800〜5000 の作品を 1 枚もらえる（全部そろったら UR）。`:LV[cpuLv()].r?`勝つと ${LV[cpuLv()].r} のカードを 1 枚もらえる（まだ持っていないものから）。`:"勝ってもカードはもらえません。"}</p>
+      <p class="hint" style="margin:0">${LV[cpuLv()].d}。${cpuLv()===6?`勝つと、まだ持っていない「極強」「最凶」だけの札をもらえる（全部そろったら UR）。これまで「極悪」に勝った数：${save.evilWins||0} 回。1 手ごとに 1〜2 秒考えます。`:cpuLv()===5?`勝つと、ここでしか手に入らない「小林董子」「すみれ色の夜」をもらえる（そのあとは、攻撃力 3800〜5000 の作品）。1 手ごとに少し考える時間がかかります。`:cpuLv()===4?`勝つと、ここでしか手に入らない攻撃力 3800〜5000 の作品を 1 枚もらえる（全部そろったら UR）。`:LV[cpuLv()].r?`勝つと ${LV[cpuLv()].r} のカードを 1 枚もらえる（まだ持っていないものから）。`:"勝ってもカードはもらえません。"}</p>
       <button id="cpu">「${LV[cpuLv()].n}」ではじめる</button></div>
     <div class="panel"><h2>オンラインで対戦する</h2>
       <div><label for="code">部屋の番号（二人で同じものを入れる）</label><input type="text" id="code" inputmode="numeric" maxlength="12" value="${esc(draft.code)}"></div>
@@ -1656,8 +1712,8 @@ function lobby(){
 let draftDeck=[],peek=null;
 const solvedN=()=>solvedList().length;
 function howGet(i){
-  if(CARDS[i].ex)return "「最凶」か「極強」に勝つ";
-  if(CARDS[i].kyoku)return "「極強」に勝つ";
+  if(CARDS[i].ex)return "「最凶」以上に勝つ";
+  if(CARDS[i].kyoku)return "「極強」か「極悪」に勝つ";
   if(CARDS[i].rare){const l=LV.find(l=>l.r===CARDS[i].rare);return `問題を解く／「${l.n}」${l.r==="UR"?"":"以上"}に勝つ`}
   return "はじめから";
 }
